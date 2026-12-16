@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Vault Street — pixel diorama bank job</title>
+<style>/*__STYLE__*/</style>
+</head>
+<body data-theme="light">
+<div id="stage"><canvas id="scene"></canvas></div>
+
+<header id="masthead">
+  <div class="kicker">PIXEL DIORAMA · BANK JOB</div>
+  <h1>VAULT<br><span>STREET</span></h1>
+  <p>Two cruisers, four officers and a gang of three in a long brown sedan. The roof lifts, the alarm rings and the chase loops the block.</p>
+</header>
+
+<div id="scoreboard">
+  <div class="sb"><span class="lab">HEISTS</span><b id="heists">0</b></div>
+  <div class="sb clock"><span id="status" class="status idle">All quiet</span><b id="clock">09:12</b></div>
+  <div class="sb"><span class="lab">ARRESTS</span><b id="arrests">0</b></div>
+  <div id="loot">LOOT RECOVERED $0</div>
+</div>
+
+<aside id="rail">
+  <section>
+    <h3>TIME &amp; WEATHER <button id="theme" title="Light / dark">☾</button></h3>
+    <div class="seg">
+      <button data-phase="day" class="on">Day</button>
+      <button data-phase="dusk">Dusk</button>
+      <button data-phase="night">Night</button>
+    </div>
+    <label class="check"><input type="checkbox" id="rain"> Rain</label>
+  </section>
+
+  <section>
+    <h3>BANK ROOF</h3>
+    <div class="seg">
+      <button data-lid="Auto" class="on">Auto</button>
+      <button data-lid="Off">Off</button>
+      <button data-lid="On">On</button>
+    </div>
+    <div class="note">Auto lifts the lid while the gang are inside.</div>
+  </section>
+
+  <section>
+    <h3>UNITS</h3>
+    <ul id="units"></ul>
+    <div class="row"><button id="start" class="btn">Start a heist</button><button id="pause" class="btn">Pause</button></div>
+    <label class="check"><input type="checkbox" id="auto" checked> Heists happen on their own</label>
+  </section>
+
+  <section>
+    <h3>RADIO</h3>
+    <div id="radio"></div>
+  </section>
+
+  <section>
+    <h3>VIEW</h3>
+    <div id="viewrow">
+      <button id="turnL" class="btn">Turn left</button>
+      <button id="turnR" class="btn">Turn right</button>
+    </div>
+    <div class="row"><button id="reset" class="btn">Reset view</button></div>
+    <div id="pixelWrap"><span>PIXELS</span><input id="pixel" type="range" min="1" max="6" step="1" value="3"><span id="pixelVal">3</span></div>
+    <label class="check"><input type="checkbox" id="raw"> Raw 3D</label>
+    <label class="check"><input type="checkbox" id="dither"> Dither</label>
+    <label class="check"><input type="checkbox" id="outlines" checked> Outlines</label>
+  </section>
+</aside>
+
+<div id="hint">CLICK THE BANK TO START THE GANG IN · DRAG SIDEWAYS TO TURN · SCROLL TO ZOOM</div>
+<button id="howBtn">HOW IT'S DRAWN</button>
+<div id="drawer">
+  <button id="drawerClose">×</button>
+  <h4>HOW IT'S DRAWN</h4>
+  <p>The block is real three.js geometry, rendered small and upscaled. A post shader traces depth edges, snaps every pixel to a fixed 64-colour palette in OKLab and adds an optional Bayer dither.</p>
+  <p>Whole-pixel snapping keeps the low-res grid still while the camera turns. No textures — every window, leaf and stripe is a flat-coloured box.</p>
+</div>
+
+<script>/*__SCRIPT__*/</script>
+</body>
+</html>
